@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ME328 Sample Problem Generator</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to practice tools</a>
+
+    <header class="site-header">
+      <div class="brand-lockup">
+        <h1>
+          <span class="course-title">ME328 Numerical Methods</span>
+          <span class="site-title">Sample Problem Generator</span>
+        </h1>
+      </div>
+      <div class="header-actions">
+        <label class="seed-control">
+          <span>Seed</span>
+          <input id="global-seed" type="text" value="ME328-2026" autocomplete="off">
+        </label>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="tool-nav">Menu</button>
+      </div>
+    </header>
+
+    <div class="global-warning" role="note">
+      <strong>Verify every result.</strong>
+      Generated problems and solutions may contain errors. Students are responsible for checking all output against course methods, notes, and instructor guidance.
+    </div>
+
+    <div class="app-shell">
+      <aside class="tool-sidebar" aria-label="Course practice navigation">
+        <div class="sidebar-card">
+          <p class="sidebar-kicker">Practice studio</p>
+          <nav id="tool-nav" class="tabs" aria-label="Problem generator tools">
+            <button class="tab-button active" type="button" data-tool="overview" aria-current="page">Overview</button>
+            <button class="tab-button" type="button" data-tool="finite">Finite Difference</button>
+            <button class="tab-button" type="button" data-tool="direct">Direct Systems</button>
+            <button class="tab-button" type="button" data-tool="iterative">Iterative Systems</button>
+            <button class="tab-button" type="button" data-tool="ode">ODE Solvers</button>
+            <button class="tab-button" type="button" data-tool="integration">Integration</button>
+            <button class="tab-button" type="button" data-tool="least">Least Squares</button>
+            <button class="tab-button" type="button" data-tool="roots">Roots of Equations</button>
+          </nav>
+        </div>
+      </aside>
+
+      <main id="main-content" class="workspace">
+        <section id="overview" class="tool-panel overview-panel active" aria-labelledby="overview-title">
+          <div class="overview-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Prof. Jon Komperda's</p>
+              <h2 id="overview-title">Numerical methods practice</h2>
+              <p>
+                This site supports ME328 - Numerical Methods at UIC with client-side sample problem generators for the core course modules.
+                Students have access to an infinite number of practice problems, that can be used to either a) benchmark code or b) practice with pen and paper.
+              </p>
+              <div class="hero-actions">
+                <button class="primary" type="button" data-tool="finite">Start Practicing</button>
+                <button class="ghost" type="button" data-tool="direct">Open Solvers</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice-card">
+            <strong>Academic responsibility notice</strong>
+            <p>
+              These generators are study aids, not authoritative answer keys. Problem generation and solution steps may contain mistakes, so verify all calculations before relying on them for coursework.
+            </p>
+          </div>
+
+          <div class="tool-card-grid" aria-label="Available practice generators">
+            <button class="tool-card" type="button" data-tool="finite">
+              <span>01</span>
+              <strong>Finite Differences</strong>
+              <small>Derivative order, stencil direction, accuracy order, and custom or generated data.</small>
+            </button>
+            <button class="tool-card" type="button" data-tool="direct">
+              <span>02</span>
+              <strong>Direct Linear Systems</strong>
+              <small>Gaussian elimination and Gauss-Jordan elimination with row operations.</small>
+            </button>
+            <button class="tool-card" type="button" data-tool="iterative">
+              <span>03</span>
+              <strong>Iterative Linear Systems</strong>
+              <small>Jacobi and Gauss-Seidel iterations with absolute and relative error.</small>
+            </button>
+            <button class="tool-card" type="button" data-tool="ode">
+              <span>04</span>
+              <strong>ODE Solvers</strong>
+              <small>RK1, RK2, and RK4 for first- and second-order initial value problems.</small>
+            </button>
+            <button class="tool-card" type="button" data-tool="integration">
+              <span>05</span>
+              <strong>Integration</strong>
+              <small>Trapezoidal, Simpson 1/3, and Simpson 3/8 rules with validation.</small>
+            </button>
+            <button class="tool-card" type="button" data-tool="least">
+              <span>06</span>
+              <strong>Least Squares</strong>
+              <small>Linear, second-order, and third-order polynomial fitting with residual diagnostics.</small>
+            </button>
+            <button class="tool-card" type="button" data-tool="roots">
+              <span>07</span>
+              <strong>Roots of Equations</strong>
+              <small>Search, bisection, regula falsi, Newton-Raphson, and second-order Newton steps.</small>
+            </button>
+          </div>
+        </section>
+
+        <section id="finite" class="tool-panel" aria-labelledby="finite-title">
+          <div class="tool-heading">
+            <div>
+              <p class="tool-kicker">Differentiation</p>
+              <h2 id="finite-title">Finite Difference Calculator</h2>
+            </div>
+            <div class="button-row">
+              <button type="button" id="finite-generate">New Problem</button>
+              <button type="button" id="finite-run" class="primary">Calculate</button>
+              <button type="button" id="finite-reveal" class="ghost">Reveal Solution</button>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label>Derivative
+              <select id="finite-derivative">
+                <option value="1">1st</option>
+                <option value="2">2nd</option>
+                <option value="3">3rd</option>
+                <option value="4">4th</option>
+              </select>
+            </label>
+            <label>Stencil
+              <select id="finite-direction">
+                <option value="central">Central</option>
+                <option value="forward">Forward</option>
+                <option value="backward">Backward</option>
+              </select>
+            </label>
+            <label>Accuracy
+              <select id="finite-accuracy">
+                <option value="1">𝒪[(Δx)^1]</option>
+                <option value="2" selected>𝒪[(Δx)^2]</option>
+                <option value="4">𝒪[(Δx)^4]</option>
+              </select>
+            </label>
+            <label>Source
+              <select id="finite-source">
+                <option value="generated">Generated</option>
+                <option value="custom">Custom data</option>
+              </select>
+            </label>
+            <label><span class="field-label"><span class="math-token"><i>x</i><sub>0</sub></span> at derivative</span>
+              <input id="finite-x0" type="number" step="any" value="0">
+            </label>
+            <label>Δx
+              <input id="finite-h" type="number" step="any" min="0.0001" value="0.25">
+            </label>
+          </div>
+          <label class="wide-label">Data table
+            <textarea id="finite-data" rows="9" spellcheck="false"></textarea>
+          </label>
+          <div id="finite-problem" class="problem-box"></div>
+          <div id="finite-solution" class="solution-box" hidden></div>
+        </section>
+
+        <section id="direct" class="tool-panel" aria-labelledby="direct-title">
+          <div class="tool-heading">
+            <div>
+              <p class="tool-kicker">Algebraic equations</p>
+              <h2 id="direct-title">Gaussian and Gauss-Jordan Elimination</h2>
+            </div>
+            <div class="button-row">
+              <button type="button" id="direct-generate">New Problem</button>
+              <button type="button" id="direct-run" class="primary">Solve</button>
+              <button type="button" id="direct-reveal" class="ghost">Reveal Solution</button>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label>Method
+              <select id="direct-method">
+                <option value="gaussian">Gaussian elimination</option>
+                <option value="gauss-jordan">Gauss-Jordan elimination</option>
+              </select>
+            </label>
+            <label>System size
+              <select id="direct-size">
+                <option value="3">3 equations</option>
+                <option value="4">4 equations</option>
+              </select>
+            </label>
+          </div>
+          <label class="wide-label">Augmented matrix
+            <textarea id="direct-matrix" rows="6" spellcheck="false"></textarea>
+          </label>
+          <div id="direct-problem" class="problem-box"></div>
+          <div id="direct-solution" class="solution-box" hidden></div>
+        </section>
+
+        <section id="iterative" class="tool-panel" aria-labelledby="iterative-title">
+          <div class="tool-heading">
+            <div>
+              <p class="tool-kicker">Convergence</p>
+              <h2 id="iterative-title">Jacobi and Gauss-Seidel Iteration</h2>
+            </div>
+            <div class="button-row">
+              <button type="button" id="iterative-generate">New Problem</button>
+              <button type="button" id="iterative-run" class="primary">Iterate</button>
+              <button type="button" id="iterative-reveal" class="ghost">Reveal Solution</button>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label>Method
+              <select id="iterative-method">
+                <option value="gauss-seidel">Gauss-Seidel</option>
+                <option value="jacobi">Jacobi</option>
+              </select>
+            </label>
+            <label>System size
+              <select id="iterative-size">
+                <option value="3">3 equations</option>
+                <option value="4">4 equations</option>
+              </select>
+            </label>
+            <label>ε tolerance
+              <input id="iterative-tolerance" type="number" step="any" min="1e-12" value="0.01">
+            </label>
+            <label>Error criterion
+              <select id="iterative-criterion">
+                <option value="relative">Relative</option>
+                <option value="absolute">Absolute</option>
+              </select>
+            </label>
+            <label>Max iterations
+              <input id="iterative-max" type="number" min="1" max="500" value="8">
+            </label>
+            <label>Initial guess
+              <input id="iterative-initial" type="text" value="0, 0, 0">
+            </label>
+          </div>
+          <label class="wide-label">Augmented matrix
+            <textarea id="iterative-matrix" rows="6" spellcheck="false"></textarea>
+          </label>
+          <div id="iterative-problem" class="problem-box"></div>
+          <div id="iterative-solution" class="solution-box" hidden></div>
+        </section>
+
+        <section id="ode" class="tool-panel" aria-labelledby="ode-title">
+          <div class="tool-heading">
+            <div>
+              <p class="tool-kicker">Initial value problems</p>
+              <h2 id="ode-title">ODE Solver</h2>
+            </div>
+            <div class="button-row">
+              <button type="button" id="ode-generate">New Problem</button>
+              <button type="button" id="ode-run" class="primary">Solve</button>
+              <button type="button" id="ode-reveal" class="ghost">Reveal Solution</button>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label>Order
+              <select id="ode-order">
+                <option value="1">1st order</option>
+                <option value="2">2nd order</option>
+              </select>
+            </label>
+            <label>Method
+              <select id="ode-method">
+                <option value="rk4">RK4</option>
+                <option value="rk2">RK2 midpoint</option>
+                <option value="rk1">RK1 Euler</option>
+              </select>
+            </label>
+            <label>Preset
+              <select id="ode-preset"></select>
+            </label>
+            <label><span class="field-label"><span class="math-token"><i>t</i><sub>0</sub></span></span>
+              <input id="ode-t0" type="number" step="any" value="0">
+            </label>
+            <label><span class="field-label"><span class="math-token"><i>y</i>(<i>t</i><sub>0</sub>)</span></span>
+              <input id="ode-y0" type="number" step="any" value="10">
+            </label>
+            <label><span class="field-label"><span class="math-token"><i>y</i>&prime;(<i>t</i><sub>0</sub>)</span></span>
+              <input id="ode-v0" type="number" step="any" value="0">
+            </label>
+            <label>Step size
+              <input id="ode-h" type="number" step="any" min="0.0001" value="0.2">
+            </label>
+            <label>Iterations
+              <input id="ode-steps" type="number" min="1" max="100" value="4">
+            </label>
+          </div>
+          <label class="wide-label">Parameters
+            <textarea id="ode-params" rows="3" spellcheck="false"></textarea>
+          </label>
+          <div id="ode-problem" class="problem-box"></div>
+          <div id="ode-solution" class="solution-box" hidden></div>
+        </section>
+
+        <section id="integration" class="tool-panel" aria-labelledby="integration-title">
+          <div class="tool-heading">
+            <div>
+              <p class="tool-kicker">Quadrature</p>
+              <h2 id="integration-title">Numerical Integration</h2>
+            </div>
+            <div class="button-row">
+              <button type="button" id="integration-generate">New Problem</button>
+              <button type="button" id="integration-run" class="primary">Integrate</button>
+              <button type="button" id="integration-reveal" class="ghost">Reveal Solution</button>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label>Rule
+              <select id="integration-method">
+                <option value="trapezoidal">Trapezoidal</option>
+                <option value="simpson13">Simpson 1/3</option>
+                <option value="simpson38">Simpson 3/8</option>
+              </select>
+            </label>
+            <label>Source
+              <select id="integration-source">
+                <option value="generated">Generated</option>
+                <option value="custom">Custom data</option>
+              </select>
+            </label>
+            <label>Preset
+              <select id="integration-preset">
+                <option value="cubic">Cubic polynomial</option>
+                <option value="sine">Shifted sine</option>
+                <option value="exponential">Exponential decay</option>
+              </select>
+            </label>
+            <label>a
+              <input id="integration-a" type="number" step="any" value="0">
+            </label>
+            <label>b
+              <input id="integration-b" type="number" step="any" value="2">
+            </label>
+            <label>Segments
+              <input id="integration-n" type="number" min="1" max="120" value="6">
+            </label>
+          </div>
+          <div id="integration-setup" class="setup-box"></div>
+          <label class="wide-label">Data table
+            <textarea id="integration-data" rows="8" spellcheck="false"></textarea>
+          </label>
+          <div id="integration-problem" class="problem-box"></div>
+          <div id="integration-solution" class="solution-box" hidden></div>
+        </section>
+
+        <section id="least" class="tool-panel" aria-labelledby="least-title">
+          <div class="tool-heading">
+            <div>
+              <p class="tool-kicker">Curve fitting</p>
+              <h2 id="least-title">Least-Squares Polynomial Fit</h2>
+            </div>
+            <div class="button-row">
+              <button type="button" id="least-generate">New Problem</button>
+              <button type="button" id="least-run" class="primary">Fit</button>
+              <button type="button" id="least-reveal" class="ghost">Reveal Solution</button>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label>Polynomial order
+              <select id="least-order">
+                <option value="1">Linear</option>
+                <option value="2" selected>2nd order</option>
+                <option value="3">3rd order</option>
+              </select>
+            </label>
+            <label>Points to generate
+              <input id="least-count" type="number" min="2" max="20" value="8">
+            </label>
+          </div>
+          <label class="wide-label">Data table
+            <textarea id="least-data" rows="8" spellcheck="false"></textarea>
+          </label>
+          <div id="least-problem" class="problem-box"></div>
+          <div id="least-solution" class="solution-box" hidden></div>
+        </section>
+
+        <section id="roots" class="tool-panel" aria-labelledby="roots-title">
+          <div class="tool-heading">
+            <div>
+              <p class="tool-kicker">Nonlinear equations</p>
+              <h2 id="roots-title">Roots of Equations Solver</h2>
+            </div>
+            <div class="button-row">
+              <button type="button" id="roots-generate">New Problem</button>
+              <button type="button" id="roots-run" class="primary">Find Root</button>
+              <button type="button" id="roots-reveal" class="ghost">Reveal Solution</button>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label>Method
+              <select id="roots-method">
+                <option value="bisection">Bisection</option>
+                <option value="regula-falsi">Regula falsi</option>
+                <option value="newton">Newton-Raphson</option>
+                <option value="modified-newton">Second-order Newton-Raphson</option>
+                <option value="search">Search method</option>
+              </select>
+            </label>
+            <label>Source
+              <select id="roots-source">
+                <option value="generated">Generated preset</option>
+                <option value="custom">Custom polynomial</option>
+              </select>
+            </label>
+            <label>Preset
+              <select id="roots-preset">
+                <option value="cubic">Cubic polynomial</option>
+                <option value="transcendental">Transcendental equation</option>
+                <option value="multiple">Repeated-root polynomial</option>
+              </select>
+            </label>
+            <label>Tolerance
+              <input id="roots-tolerance" type="number" step="any" min="1e-12" value="0.00001">
+            </label>
+            <label><span class="field-label"><span class="math-token"><i>x</i><sub>0</sub></span> / search start</span>
+              <input id="roots-x0" type="number" step="any" value="0.5">
+            </label>
+            <label><span class="field-label"><span class="math-token"><i>x</i><sub>1</sub></span> lower bracket</span>
+              <input id="roots-x1" type="number" step="any" value="0">
+            </label>
+            <label><span class="field-label"><span class="math-token"><i>x</i><sub>2</sub></span> upper bracket</span>
+              <input id="roots-x2" type="number" step="any" value="2">
+            </label>
+            <label><span class="field-label"><span class="math-token"><i>x</i><sub>max</sub></span> search end</span>
+              <input id="roots-xmax" type="number" step="any" value="4">
+            </label>
+            <label>Search Δx
+              <input id="roots-dx" type="number" step="any" min="1e-12" value="0.25">
+            </label>
+            <label>Reduction factor
+              <input id="roots-reduction" type="number" step="any" min="1.01" value="10">
+            </label>
+            <label>Max iterations
+              <input id="roots-max" type="number" min="1" max="500" value="50">
+            </label>
+          </div>
+          <label class="wide-label">Custom polynomial coefficients
+            <textarea id="roots-coefficients" rows="4" spellcheck="false">-2, -1, 0, 1</textarea>
+          </label>
+          <div id="roots-problem" class="problem-box"></div>
+          <div id="roots-solution" class="solution-box" hidden></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      Copyright Jon Komperda, PhD 2026.
+    </footer>
+
+    <div id="responsibility-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="responsibility-title" aria-describedby="responsibility-description">
+      <div class="responsibility-dialog">
+        <p class="eyebrow">Before using this site</p>
+        <h2 id="responsibility-title">Academic Responsibility Notice</h2>
+        <p id="responsibility-description">
+          These sample problem generators and solutions are study aids and may contain errors. I understand that I am responsible for verifying every generated problem, method step, and final answer against my course notes, assigned methods, and instructor guidance.
+        </p>
+        <button id="responsibility-agree" class="primary" type="button">I agree</button>
+      </div>
+    </div>
+
+    <div id="cookie-notice" class="cookie-notice" role="region" aria-label="Cookie and local storage notice" hidden>
+      <div>
+        <strong>Cookie notice</strong>
+        <p>This site does not use tracking cookies. It may use local browser storage to remember dismissed notices and interface preferences.</p>
+      </div>
+      <button id="cookie-dismiss" class="primary" type="button">Got it</button>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
